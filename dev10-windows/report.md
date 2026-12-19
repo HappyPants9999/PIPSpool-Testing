@@ -29,7 +29,7 @@ Further down, still on the light theme: the status text, the *Printer-reported s
 ![Printer connections, light theme, lower](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev10-windows/dev10-07-connections-light-lower.png)
 ![Printer connections, light theme, bottom](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev10-windows/dev10-08-connections-light-bottom.png)
 
-(Side note: this fresh dev.10 install hadn't been granted the printer addresses yet, hence *"OrcaSlicer did not grant access…"* and *"Refresh a saved connection to view its slots"* at this point. That's the known one-prompt-per-restart flow, not part of this check.)
+(Side note: for this theme-only check I approved just the first printer prompt and didn't restart Orca for the rest, so the window shows *"OrcaSlicer did not grant access…"* and *"Refresh a saved connection to view its slots"*. That's expected here and not part of the check.)
 
 ### Result
 
