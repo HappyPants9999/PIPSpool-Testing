@@ -99,3 +99,22 @@ In dev.9's `orca_slice_evidence._routing()`, this is raised when `len(physical_e
 | Native-output check | refused: not verified native output | **passed** |
 | SliceSync result | no stock rows | no stock rows: *"unverified physical routing shape"* (single and two-filament plates); reason kept after refresh |
 | Light theme labels | unreadable | unreadable (dark theme fine) |
+
+### Follow-up: routing values (requested on #29)
+
+Same single-filament plate (coupler on slot 1, slots 2–7 Generic PLA, slot 8 #4). On the next slice, with no PipSpool window open, dev.9 asked to **read the slice's G-code** at `C:\Users\<me>\AppData\Local\Temp\orcaslicer_model\Fri_Dec_18\19_43…` (the temp folder from when this Orca session started the evening before). After approving and slicing again, the result is still *"unverified physical routing shape"*.
+
+![slice file read prompt](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev9-windows/dev9-18-slice-file-read-prompt.png)
+![still routing refusal after approving](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev9-windows/dev9-19-routing-after-read-permission.png)
+
+Values from the exported G-code:
+
+```
+; filament: 1                                   (header)
+; nozzle_diameter = 0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+; physical_extruder_map = 0
+; filament_map = 1,1,1,1,1,1,1,8
+; filament_map_mode = Auto For Flush
+```
+
+Plate Settings has no filament grouping/mapping option for this printer (only bed type, skirt start, print sequence, spiral vase and the filament sequence options), so `Auto For Flush` is Orca's default here.
