@@ -87,6 +87,8 @@ Same object and support settings, with the base **painted with filament 3** (#8 
 | 3 (#8) | 1.90 g | 0.00 g | 3.36 g | 5.26 g |
 | 8 (#4) | 9.37 g | 0.00 g | 7.63 g | 17.00 g |
 
+Project and exported G-code: [`cpap-gantry-coupler.3mf`](https://github.com/HappyPants9999/PIPSpool-Testing/blob/main/dev12-windows/project/cpap-gantry-coupler.3mf) and [`cpap-gantry-coupler_PLA_0.2_2h45m.gcode`](https://github.com/HappyPants9999/PIPSpool-Testing/blob/main/dev12-windows/project/cpap-gantry-coupler_PLA_0.2_2h45m.gcode) (sliced `filament_map = 1,1,3,1,1,1,1,8`; [folder](https://github.com/HappyPants9999/PIPSpool-Testing/tree/main/dev12-windows/project)).
+
 SliceSync shows: *"Slice context unavailable: painted model data is not exposed by this API"*, with no rows.
 
 From the dev.12 code (`orca_slice_context.py`), SliceSync refuses any object for which Orca reports `is_mm_painted`, `is_fdm_support_painted`, `is_seam_painted` or `is_fuzzy_skin_painted`. Orca's plugin API only says *whether* an object is painted, not the paint data itself, so PipSpool can't fingerprint the project for its start-to-finish check.
