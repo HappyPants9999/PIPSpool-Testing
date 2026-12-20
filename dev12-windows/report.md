@@ -62,6 +62,41 @@ File → New Project, loaded an STL, set it to filament 8 (#4 PETG Dark Purple) 
 ![Waiting for a reslice after approval](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-07-slot8-waiting.png)
 ![Slot 8 estimate](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-08-slot8-estimate.png)
 
+### Same object with support on slot 1: works
+
+Same STL on slot 8 (#4 PETG), supports enabled with **Support/raft base and interface on filament 1** (#3 PLA). This is a common real-world setup (PLA supports under PETG for easy removal), so slot 1 is used only for support and the prime tower, not for any model.
+
+| Spool | SliceSync required | Orca total (model + support + tower) |
+|---|---|---|
+| Silver (#3) | 12.22 g | 12.22 g (0 + 5.73 + 6.50) |
+| PETG Dark Purple (#4) | 17.26 g | 17.26 g (10.03 + 0 + 7.23) |
+
+Both Enough stock, Present Unknown, no refusal. A slot that's used only for support is counted correctly, including its prime-tower share.
+
+![Support set to filament 1](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-09-support-setup.png)
+![Preview with support/tower usage](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-10-support-preview.png)
+![SliceSync estimate with support](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-11-support-estimate.png)
+
+### Same object, multi-material painted: not supported
+
+Same object and support settings, with the base **painted with filament 3** (#8 TPU) on the slot 8 model. Orca slices it fine:
+
+| Filament | Model | Support | Tower | Total |
+|---|---|---|---|---|
+| 1 (#3) | 0.00 g | 5.73 g | 9.48 g | 15.20 g |
+| 3 (#8) | 1.90 g | 0.00 g | 3.36 g | 5.26 g |
+| 8 (#4) | 9.37 g | 0.00 g | 7.63 g | 17.00 g |
+
+SliceSync shows: *"Slice context unavailable: painted model data is not exposed by this API"*, with no rows.
+
+From the dev.12 code (`orca_slice_context.py`), SliceSync refuses any object for which Orca reports `is_mm_painted`, `is_fdm_support_painted`, `is_seam_painted` or `is_fuzzy_skin_painted`. Orca's plugin API only says *whether* an object is painted, not the paint data itself, so PipSpool can't fingerprint the project for its start-to-finish check.
+
+> Question: painted models are common, and so are painted supports or seams, which have nothing to do with filament use but trigger the same refusal. The sliced G-code still has per-filament grams. Could SliceSync fall back to the G-code totals for painted models, marked as unverified, rather than showing nothing? Or at least allow seam/support/fuzzy-skin painting, which doesn't change which filaments are used?
+
+![Painting the base with filament 3](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-12-painted-setup.png)
+![Orca's per-filament totals for the painted slice](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-13-painted-preview.png)
+![SliceSync: painted model data is not exposed](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev12-windows/images/dev12-14-painted-refused.png)
+
 ### Permission prompts: usability
 
 Across this round the slice-file prompt appeared at **different times** (once when opening the PipSpool tab, once immediately after slicing), and each approval still needed a manual reslice before SliceSync showed anything. Together with the printer prompts (one per Orca restart without a base-address grant) and the folder grant being lost on reinstall, I think most users would find this confusing. Suggestions:
@@ -78,6 +113,8 @@ Across this round the slice-file prompt appeared at **different times** (once wh
 | Object on slot 3 (#8, T2) | Refused: nozzle assignments differ | **Works**, 11.61 g |
 | Object on slot 8 (#4, T7) | Refused | **Works**, 10.05 g alone / 16.07 g on the plate |
 | 3-tool plate, slots 1/3/8 | Refused | **Works**, grams match Orca |
+| Support-only slot (slot 1 support under slot 8) | n/a | **Works**, 12.22 g + 17.26 g, matches Orca |
+| Multi-material painted model | n/a | Refused: *painted model data is not exposed by this API* |
 | Present / loadout preview | n/a | Unknown / Apply disabled, as expected |
 | Remaining display | n/a | TPU shows `478.13052577568305 g` (unrounded) |
 | Slice-file permission | Needed per file; folder grant worked | Folder grant lost on reinstall; prompt timing varies; reslice needed after each approval |
