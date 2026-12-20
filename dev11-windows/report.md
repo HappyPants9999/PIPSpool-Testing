@@ -91,4 +91,11 @@ With SliceSync opened first: *"Slice checked. Estimates include known purge; no 
 
 ### Test project
 
-A 3-tool project (cube on slot 1 / #3, cylinder on slot 3 / #8, sphere on slot 8 / #4) is available at https://github.com/HappyPants9999/PIPSpool-Testing/tree/main/dev11-windows/project. Its saved routing is `filament_map = 1,1,1,1,1,1,1,1`, while the sliced G-code has `filament_map = 1,1,1,1,1,1,1,8`. That difference on the used slots may be the *"project and sliced nozzle assignments differ"* refusal: slot 1 maps to 1 in both, so it passes, while slot 8 is 1 in the project and 8 in the slice.
+A 3-tool project (cube on slot 1 / #3, cylinder on slot 3 / #8, sphere on slot 8 / #4) is available at https://github.com/HappyPants9999/PIPSpool-Testing/tree/main/dev11-windows/project.
+
+| | `filament_map` |
+|---|---|
+| Saved project | `1,1,1,1,1,1,1,1` |
+| Sliced G-code | `1,1,3,1,1,1,1,8` |
+
+Orca writes each used slot's own number into the sliced `filament_map` (slot 3 → 3, slot 8 → 8) but the project keeps 1 everywhere. Slot 1 matches in both, so it passes. Every other used slot differs, which lines up with *"project and sliced nozzle assignments differ"* for any tool other than T0. Tool changes in the G-code: T0 x175, T2 x88, T7 x88.

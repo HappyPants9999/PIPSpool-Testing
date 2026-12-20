@@ -19,6 +19,15 @@ physical_extruder_map = 0
 nozzle_diameter = 0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
 ```
 
-For comparison, the sliced G-code of these setups has `filament_map = 1,1,1,1,1,1,1,8`, which may be what dev.11 flags as *"project and sliced nozzle assignments differ"* whenever a slot other than 1 is used.
+Sliced and exported from this project (`simple test_PLA_0.2_3h14m.gcode`, not uploaded; values below):
+
+```
+filament_map = 1,1,3,1,1,1,1,8
+filament used [g] = 23.27, 0.00, 11.61, 0.00, 0.00, 0.00, 0.00, 16.07
+tool changes: T0 x175, T2 x88, T7 x88
+(physical_extruder_map, nozzle_diameter, mode, flavour unchanged)
+```
+
+In the slice, Orca sets each **used** slot's `filament_map` entry to its own number (slot 3 → 3, slot 8 → 8), while the saved project has 1 for every slot. Slot 1 is 1 in both, which matches slot 1 being the only one that passes. Any other used slot differs, which matches *"project and sliced nozzle assignments differ"*.
 
 Checked before upload: no printer address, API key or other connection details in the file (`host_type = octoprint`, no print host set).
