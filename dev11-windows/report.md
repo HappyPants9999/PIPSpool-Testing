@@ -73,4 +73,4 @@ With SliceSync opened first: *"Slice checked. Estimates include known purge; no 
 
 ![fresh start, slot 8 only](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-08-fresh-start-slot8-refusal.png)
 
-**The refusal sticks.** Once a slot 8 slice has been refused, switching the object back to filament 1 (#3) and slicing again **does not clear it**: SliceSync keeps showing *"project and sliced nozzle assignments differ"* instead of the slot 1 estimate that worked before.
+**The refusal sticks.** Once a slot 8 slice has been refused, switching the object back to filament 1 (#3) and slicing again **does not clear it**: SliceSync keeps showing *"project and sliced nozzle assignments differ"* instead of the slot 1 estimate that worked before. So far **only restarting Orca clears it**. _(new project: to try)_
