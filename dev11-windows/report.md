@@ -73,4 +73,18 @@ With SliceSync opened first: *"Slice checked. Estimates include known purge; no 
 
 ![fresh start, slot 8 only](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-08-fresh-start-slot8-refusal.png)
 
-**The refusal sticks.** Once a slot 8 slice has been refused, switching the object back to filament 1 (#3) and slicing again **does not clear it**: SliceSync keeps showing *"project and sliced nozzle assignments differ"* instead of the slot 1 estimate that worked before. So far **only restarting Orca clears it**. _(new project: to try)_
+**The refusal sticks.** Once a slot 8 slice has been refused, switching the object back to filament 1 (#3) and slicing again **does not clear it**: SliceSync keeps showing *"project and sliced nozzle assignments differ"* instead of the slot 1 estimate that worked before. It's cleared by **restarting Orca** or by **File → New Project**, so the stale routing seems to be kept per project.
+
+**Not specific to slot 8: any tool other than T0 is refused.** Loaded a spool into T2 with Spooltag and sliced an object on slot 3: same *"project and sliced nozzle assignments differ"*. So far only slot 1 / T0 slices get a stock estimate.
+
+### Summary
+
+| Case | Result |
+|---|---|
+| Object on slot 1 (#3) | **Works**: stock estimate, Present Unknown, grams match Orca |
+| Object on slot 3 (T2) | Refused: nozzle assignments differ |
+| Object on slot 8 (#4), incl. fresh Orca start | Refused: nozzle assignments differ |
+| Slot 1 + slot 8 objects | Refused: nozzle assignments differ |
+| Back to slot 1 after a refusal | Still refused, until Orca restart or New Project |
+| SliceSync not opened before slicing | "Waiting for a supported slice" until the plate is changed and resliced |
+| Folder permission `orcaslicer_model\*` | Works across restarts, no per-slice prompts |
