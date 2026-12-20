@@ -1,0 +1,54 @@
+## PipSpool 3.0.3-dev.11: INDX stock-check retest (Windows)
+
+**Setup:** Windows 11 Home 26H2, OrcaSlicer 2.5.4 (Microsoft Store build 74449c73), Spoolman 0.27.1, SV08 INDX with 8 tools. Wheel SHA-256 matches the README (`A326CAA9…F2F84B6E`). Other PipSpool copies turned off. *Check stock after slicing (experimental)* on.
+
+**Slots:** 1 = #3 VOXELPLA PLA Silver, 8 = #4 VOXELPLA PETG Dark Purple, 2–7 = Generic PLA.
+
+### 1. Install
+
+Installed locally, amber **Development build · PipSpool 3.0.3-dev.11** banner, footer *PipSpool 3.0.3-dev.11*, printer state refreshed.
+
+![dev.11 banner](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-01-banner.png)
+
+### 2. Single object on slot 1 (#3)
+
+**Works.** Same unpainted coupler plate on slot 1. SliceSync shows *"Physical tool routing could not be verified. Stock estimates only."* and one row:
+
+| Spool | Required | Remaining | Reserve | Stock | Present |
+|---|---|---|---|---|---|
+| Silver (#3) | 9.62 g | 1000 g | 10 g | Enough stock | Unknown |
+
+9.62 g matches Orca's slice summary (Total filament 9.62 g). Presence is **Unknown**, as expected.
+
+**The Printer connections window didn't need to be open:** I sliced normally and the result appeared in the PipSpool tab's SliceSync section afterwards. That's a big usability improvement; having to keep a PipSpool window open for every slice would have kept most people from using it.
+
+![single object on slot 1: stock row](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-02-single-slot1-stock.png)
+
+### 3. Separate objects on slot 1 (#3) and slot 8 (#4)
+
+Coupler on slot 1 (#3) and a separate cube on slot 8 (#4), both unpainted. Orca's summary: slot 1 9.29 g model + 5.15 g tower = **14.44 g**, slot 8 13.34 g + 5.14 g = **18.48 g**, 175 tool changes.
+
+![two objects, Orca filament summary](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-03-two-objects-orca.png)
+
+**Refused:** *"Unsupported or incomplete Orca slice evidence: project and sliced nozzle assignments differ"*. No stock rows, and the recorded loadout preview stays empty.
+
+![project and sliced nozzle assignments differ](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-04-two-objects-refusal.png)
+
+In dev.11's `parse_orca_slice_gcode()`, this comes from comparing the routing captured from the project at slice start (`expected["project_routing"]`) with the sliced config. With one filament they matched; with two, Orca's `Auto For Flush` seems to rewrite `filament_map` during slicing (the earlier one-filament slice already had `filament_map = 1,1,1,1,1,1,1,8`), so the captured project map and the sliced map no longer agree.
+
+(The status line above SliceSync also showed *"Could not read the printer link…"* at this point; the printer was on and the single-object slice just before had refreshed fine.)
+
+Values from this slice's exported G-code:
+
+```
+; filament: 1,8                                 (header)
+; nozzle_diameter = 0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+; physical_extruder_map = 0
+; filament_map = 1,1,1,1,1,1,1,8
+; filament_map_mode = Auto For Flush
+; enable_filament_dynamic_map = 0
+; gcode_flavor = klipper
+; single_extruder_multi_material = 0
+```
+
+These sliced routing values are **identical to the one-filament slice** that passed (same `filament_map = 1,1,1,1,1,1,1,8`). So the mismatch must be on the other side: the routing PipSpool captured from the project when this two-filament slice started differs from what Orca wrote, not the G-code itself.
