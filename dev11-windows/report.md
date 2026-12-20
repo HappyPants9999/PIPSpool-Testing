@@ -88,3 +88,7 @@ With SliceSync opened first: *"Slice checked. Estimates include known purge; no 
 | Back to slot 1 after a refusal | Still refused, until Orca restart or New Project |
 | SliceSync not opened before slicing | "Waiting for a supported slice" until the plate is changed and resliced |
 | Folder permission `orcaslicer_model\*` | Works across restarts, no per-slice prompts |
+
+### Test project
+
+A 3-tool project (cube on slot 1 / #3, cylinder on slot 3 / #8, sphere on slot 8 / #4) is available at https://github.com/HappyPants9999/PIPSpool-Testing/tree/main/dev11-windows/project. Its saved routing is `filament_map = 1,1,1,1,1,1,1,1`, while the sliced G-code has `filament_map = 1,1,1,1,1,1,1,8`. That difference on the used slots may be the *"project and sliced nozzle assignments differ"* refusal: slot 1 maps to 1 in both, so it passes, while slot 8 is 1 in the project and 8 in the slice.
