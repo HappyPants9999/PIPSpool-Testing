@@ -68,3 +68,7 @@ With SliceSync opened first: *"Slice checked. Estimates include known purge; no 
 **Slot 8 alone fails too.** Right after that successful slot 1 slice, changing the same single object to filament 8 (#4) and slicing again gives *"project and sliced nozzle assignments differ"*. So the refusal in test 3 isn't about using two filaments: it happens whenever slot 8 is used.
 
 ![slot 8 only: nozzle assignments differ](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-07-slot8-only-refusal.png)
+
+**Slot 8 on a fresh start, no earlier slice:** restarted Orca, added a primitive, set it straight to filament 8 (#4) and sliced, with no previous slice of that plate. **Same refusal:** *"project and sliced nozzle assignments differ"*. So it doesn't depend on an earlier slot 1 slice; any slice that uses slot 8 is refused, while slot 1 works.
+
+![fresh start, slot 8 only](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-08-fresh-start-slot8-refusal.png)
