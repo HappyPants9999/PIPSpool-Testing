@@ -19,7 +19,7 @@ physical_extruder_map = 0
 nozzle_diameter = 0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
 ```
 
-Sliced and exported from this project (`simple test_PLA_0.2_3h14m.gcode`, not uploaded; values below):
+Sliced and exported from this project: [`indx-3-tools_PLA_0.2_3h14m.gcode`](indx-3-tools_PLA_0.2_3h14m.gcode). Key values:
 
 ```
 filament_map = 1,1,3,1,1,1,1,8
@@ -30,4 +30,4 @@ tool changes: T0 x175, T2 x88, T7 x88
 
 In the slice, Orca sets each **used** slot's `filament_map` entry to its own number (slot 3 → 3, slot 8 → 8), while the saved project has 1 for every slot. Slot 1 is 1 in both, which matches slot 1 being the only one that passes. Any other used slot differs, which matches *"project and sliced nozzle assignments differ"*.
 
-Checked before upload: no printer address, API key or other connection details in the file (`host_type = octoprint`, no print host set).
+Checked before upload: no printer address, API key or other connection details in either file (`host_type = octoprint`, no print host set).
