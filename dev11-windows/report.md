@@ -52,3 +52,19 @@ Values from this slice's exported G-code:
 ```
 
 These sliced routing values are **identical to the one-filament slice** that passed (same `filament_map = 1,1,1,1,1,1,1,8`). So the mismatch must be on the other side: the routing PipSpool captured from the project when this two-filament slice started differs from what Orca wrote, not the G-code itself.
+
+### 4. Extra observations (folder permission, when the check runs, slot 8)
+
+**Folder-wide read permission.** PipSpool asks to read each slice file by its exact path, e.g. `C:\Users\<me>\AppData\Local\Temp\orcaslicer_model\Sat_Dec_19\19_14_01#12076#32\Metadata\.12076.0.gcode`. The folder name includes the date, start time and process ID, and the file name the plate index, so the permission stops matching after every Orca restart (and for other plates), and the slice that triggers the prompt is refused and has to be redone. Replacing it with `C:\Users\<me>\AppData\Local\Temp\orcaslicer_model\*` (Orca accepts a trailing `\*` for the folder and everything below) fixed that: across several Orca restarts, every slice was read without a prompt. Suggestion: request that folder once instead of each file.
+
+**SliceSync has to be opened before slicing.** If the **SliceSync** section of the PipSpool tab hasn't been opened since Orca started, a slice isn't picked up: it stays on *"Waiting for a supported slice."* and the plate has to be changed and resliced after opening it. If SliceSync is opened first, even the first slice after a fresh Orca start is picked up. (The Printer connections window doesn't need to be open.) If there's no way around this, it should be clearly documented.
+
+![Waiting for a supported slice when SliceSync wasn't opened first](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-05-waiting-not-activated.png)
+
+With SliceSync opened first: *"Slice checked. Estimates include known purge; no loadout, inventory or printer write was made."* and Silver (#3) 12.74 g required, 1000 g remaining, Enough stock, Present Unknown.
+
+![slot 1 result after a fresh restart](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-06-slot1-after-folder-grant.png)
+
+**Slot 8 alone fails too.** Right after that successful slot 1 slice, changing the same single object to filament 8 (#4) and slicing again gives *"project and sliced nozzle assignments differ"*. So the refusal in test 3 isn't about using two filaments: it happens whenever slot 8 is used.
+
+![slot 8 only: nozzle assignments differ](https://raw.githubusercontent.com/HappyPants9999/PIPSpool-Testing/main/dev11-windows/dev11-07-slot8-only-refusal.png)
